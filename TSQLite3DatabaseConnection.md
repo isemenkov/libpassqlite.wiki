@@ -19,7 +19,11 @@
 [TSQLite3DatabaseConnection](https://github.com/isemenkov/libpassqlite/blob/master/source/sqlite3/sqlite3.connection.pas) class encapsulates the connection to SQLite3 database.
 
 ```pascal
-TSQLite3DatabaseConnection = class
+uses
+  sqlite3.connection;
+  
+type  
+  TSQLite3DatabaseConnection = class
 ```
 
 
