@@ -7,6 +7,7 @@
   - [Create new table](#create-new-table)
   - [Select data](#select-data)
   - [Insert data](#insert-data)
+- [Object wrapper](#object-wrapper)
 
 ### About
 
@@ -290,3 +291,8 @@ begin
 end;
 ```
 
+
+
+### Object wrapper
+
+For comfortable works with database possible use [TSQLite3Database](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Database) object.
