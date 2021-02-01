@@ -2,12 +2,14 @@
 
   * [About](#about)
   * [Create database](#create-database)
-      * [Errors processing](#errors-processing)
+    * [Errors processing](#errors-processing)
   * [Run query](#run-query)
-      * [Create new table](#create-new-table)
-      * [Select data](#select-data)
-      * [Insert data](#insert-data)
-  * [Raw bindings](#raw-bindings)
+    * [Create new table](#create-new-table)
+    * [Select data](#select-data)
+    * [Insert data](#insert-data)
+* [LastInsertID](#lastinsertid)
+* [Database handle](#database-handle)
+* [Raw bindings](#raw-bindings)
 
 ### About
 
@@ -174,6 +176,68 @@ begin
   if database.Errors.Count > 0 then
     ;
     
+  FreeAndNil(database);
+end;
+```
+
+
+
+### LastInsertID
+
+Return last database insert row id.
+
+```pascal
+function LastInsertID : int64;
+```
+
+###### Example
+
+```pascal
+uses
+  sqlite3.database, sqlite3.result, sqlite3.result_row;
+  
+var
+  database : TSQLite3Database;
+  res : TSQLite3Result;
+  row : TSQLite3ResultRow;
+  
+begin
+  database := TSQLite3Database.Create('database', [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
+  res := database.Query('INSERT INTO table_name (value) VALUES (?);', [SQLITE_PREPARE_NORMALIZE])
+    .Bind('value', 'string').Run;
+  if database.Errors.Count > 0 then
+    ;
+ 
+  writeln(database.LastInsertID); 
+    
+  FreeAndNil(database);
+end;
+```
+
+
+
+### Database handle
+
+Return database raw handle.
+
+```pascal
+property Handle : psqlite3
+```
+
+###### Example
+
+```pascal
+uses
+  libpassqlite, sqlite3.database;
+  
+var
+  database : TSQLite3Database;
+  handle : psqlite3;
+  
+begin
+  database := TSQLite3Database.Create('database', [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
+  handle := database.Handle;
+  
   FreeAndNil(database);
 end;
 ```
