@@ -9,6 +9,8 @@ libPasSQLite is delphi and object pascal bindings and wrapper around [SQLite lib
   * [Usage](#usage)
   * [Testing](#testing)
   * [Raw bindings](https://github.com/isemenkov/libpassqlite/wiki/Raw-bindings)
+  * [Object wrapper](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Database)
+  * [Query builder](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Builder)
 
 ### Requirements
 
