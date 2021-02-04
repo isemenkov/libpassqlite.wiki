@@ -164,7 +164,16 @@ function Column (AColumnName : String; AColumnType : TDataType) :
   TSQLite3Insert;
 ```
 
-`AColumnType` is [TSQLite3ResultRow.TDataType](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3ResultRow#tdatatype) item.
+`AColumnType` is one of fundamental database column data types.
+
+```pascal
+TDataType = (
+  SQLITE_INTEGER,
+  SQLITE_FLOAT,
+  SQLITE_BLOB,
+  SQLITE_TEXT
+);
+```
 
 ###### Example
 
