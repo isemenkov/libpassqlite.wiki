@@ -9,8 +9,21 @@ libPasSQLite is delphi and object pascal bindings and wrapper around [SQLite lib
   * [Usage](#usage)
   * [Testing](#testing)
   * [Raw bindings](https://github.com/isemenkov/libpassqlite/wiki/Raw-bindings)
+    * [Create database](https://github.com/isemenkov/libpassqlite/wiki/Raw-bindings#create-database)
+    * [Run query](https://github.com/isemenkov/libpassqlite/wiki/Raw-bindings#run-query)
   * [Object wrapper](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Database)
+    * [Create database](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Database#create-database)
+    * [Run query](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Database#run-query)
   * [Query builder](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Builder)
+    * [Create database](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Builder#create-database)
+    * [Raw query](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Builder#raw-query)
+    * [Table](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Builder#table)
+      * [Schema](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Schema)
+      * [Select](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Select)
+      * [Insert](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Insert)
+      * [Update](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Update)
+      * [Delete](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Delete)
+    * [Transaction](https://github.com/isemenkov/libpassqlite/wiki/TSQLite3Builder#transaction)
 
 ### Requirements
 
