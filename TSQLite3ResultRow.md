@@ -5,18 +5,18 @@
   * [ColumnCount](#columncount)
   * [ColumnName](#columnname)
   * [GetColumnType](#getcolumntype)
-      * [TDataType](#tdatatype)
+    * [TDataType](#tdatatype)
   * [GetDoubleValue](#getdoublevalue)
   * [GetIntegerValue](#getintegervalue)
   * [GetInt64Value](#getint64value)
   * [GetStringValue](#getstringvalue)
   * [GetBlobValue](#getblobvalue)
-      * [TBlobBuffer](#tblobbuffer)
-          * [GetBufferDataSize](#getbufferdatasize)
-          * [GetBufferData](#getbufferdata)
-          * [GetBufferByte](#getbufferbyte)
-          * [GetBufferBytesRange](#getbufferbytesrange)
-          * [IsEmpty](#isemtpty)
+    * [TBlobBuffer](#tblobbuffer)
+      * [GetBufferDataSize](#getbufferdatasize)
+      * [GetBufferData](#getbufferdata)
+      * [GetBufferByte](#getbufferbyte)
+      * [GetBufferBytesRange](#getbufferbytesrange)
+      * [IsEmpty](#isemtpty)
   * [IsNull](#isnull)
 
 ### About
@@ -53,7 +53,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -62,8 +62,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
@@ -102,7 +102,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -111,8 +111,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
@@ -153,7 +153,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -162,8 +162,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
@@ -204,7 +204,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -213,8 +213,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
@@ -271,7 +271,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -280,8 +280,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
@@ -321,7 +321,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -330,8 +330,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
@@ -371,7 +371,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -380,8 +380,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
@@ -421,7 +421,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -430,8 +430,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
@@ -471,7 +471,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -480,8 +480,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
@@ -535,7 +535,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -544,8 +544,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
@@ -584,7 +584,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -593,8 +593,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
@@ -624,7 +624,7 @@ function GetBufferByte (AOffset : Int64) : Byte;
 
 ###### Example
 
-````pasca;
+````pascal
 uses
   libpassqlite, sqlite3.errors_stack, utils.api.cstring, sqlite3.connection,
   sqlite3.result_row;
@@ -633,7 +633,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -642,8 +642,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
@@ -683,7 +683,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -692,8 +692,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
@@ -732,7 +732,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -741,8 +741,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
@@ -785,7 +785,7 @@ var
   errors : TSQLite3ErrorsStack;
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  query : API.PAnsiStringWrapper;
   connection : TSQLite3DatabaseConnection;
   row : TSQLite3Result;
   
@@ -794,8 +794,8 @@ begin
   connection := TSQLite3DatabaseConnection.Create(@errors, @handle, 'database',
     [SQLITE_OPEN_CREATE, SQLITE_OPEN_READWRITE]);
   
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
   
