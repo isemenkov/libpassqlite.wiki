@@ -40,14 +40,18 @@ uses
   
 var
   handle : psqlite3;
+  filename : API.PAnsiStringWrapper;
   
 begin
-  if sqlite3_open_v2(API.CString.Create('database').ToPAnsiChar, @Handle,
+  filename := API.CString.Create('database').ToUniquePAnsiChar;
+  if sqlite3_open_v2(filename.Value, @Handle,
     SQLITE_OPEN_CREATE or SQLITE_OPEN_READWRITE, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
     
   if sqlite3_close_v2(handle) <> SQLITE_OK then
     { Oops! Something wrong. }
+  
+  FreeAndNil(filename);
 end;
 ```
 
@@ -69,9 +73,11 @@ type
 var
   errors : TSQLiteErrors;
   handle : psqlite3;
+  filename : API.PAnsiStringWrapper;
   
 begin
-  errors.Push(sqlite3_open_v2(API.CString.Create('database').ToPAnsiChar, @Handle,
+  filename := API.CString.Create('database').ToUniquePAnsiChar;
+  errors.Push(sqlite3_open_v2(filename.Value, @Handle,
     SQLITE_OPEN_CREATE or SQLITE_OPEN_READWRITE, nil));
   
   if errors.count > 0 then
@@ -81,6 +87,8 @@ begin
   
   if errors.count > 0 then
     ;
+    
+  FreeAndNil(filename);  
 end;
 ```
 
@@ -117,17 +125,19 @@ uses
 var
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  filename : API.PAnsiStringWrapper;
+  query : API.PAnsiStringWrapper;
   
 begin
   { Create or open database file. }
-  if sqlite3_open_v2(API.CString.Create('database').ToPAnsiChar, @Handle,
+  filename := API.CString.Create('database').ToUniquePAnsiChar;
+  if sqlite3_open_v2(filename.Value, @Handle,
     SQLITE_OPEN_CREATE or SQLITE_OPEN_READWRITE, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
     
   { Prepare sql query. }
-  query := API.CString.Create('SELECT * FROM sqlite_master;');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM sqlite_master;').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. } 
   
@@ -142,6 +152,9 @@ begin
   { Close database. }
   if sqlite3_close_v2(handle) <> SQLITE_OK then
     { Oops! Something wrong. }
+    
+  FreeAndNil(query);
+  FreeAndNil(filename);
 end;
 ```
 
@@ -156,18 +169,20 @@ uses
 var
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  filename : API.PAnsiStringWrapper;
+  query : API.PAnsiStringWrapper;
   
 begin
   { Create or open database file. }
-  if sqlite3_open_v2(API.CString.Create('database').ToPAnsiChar, @Handle,
+  filename := API.CString.Create('database').ToUniquePAnsiChar;
+  if sqlite3_open_v2(filename.Value, @Handle,
     SQLITE_OPEN_CREATE or SQLITE_OPEN_READWRITE, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
     
   { Prepare sql query. }
   query := API.CString.Create('CREATE TABLE table_name (id INTEGER PRIMARY KEY, ' +
-    'value TEXT NOT NULL);');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+    'value TEXT NOT NULL);').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. } 
   
@@ -182,6 +197,9 @@ begin
   { Close database. }
   if sqlite3_close_v2(handle) <> SQLITE_OK then
     { Oops! Something wrong. }
+    
+  FreeAndNil(filename);
+  FreeAndNil(query);
 end;
 ```
 
@@ -205,17 +223,19 @@ uses
 var
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
+  filename : API.PAnsiStringWrapper;
+  query : API.PAnsiStringWrapper;
   
 begin
   { Create or open database file. }
-  if sqlite3_open_v2(API.CString.Create('database').ToPAnsiChar, @Handle,
+  filename := API.CString.Create('database').ToUniquePAnsiChar;
+  if sqlite3_open_v2(filename.Value, @Handle,
     SQLITE_OPEN_CREATE or SQLITE_OPEN_READWRITE, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
     
   { Prepare sql query. }
-  query := API.CString.Create('SELECT * FROM table_name');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('SELECT * FROM table_name').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. } 
   
@@ -233,6 +253,9 @@ begin
   { Close database. }
   if sqlite3_close_v2(handle) <> SQLITE_OK then
     { Oops! Something wrong. }
+    
+  FreeAndNil(filename);
+  FreeAndNil(query);
 end;
 ```
 
@@ -256,24 +279,26 @@ uses
 var
   handle : psqlite3;
   statementHandle : psqlite3_stmt;
-  query : API.CString;
-  str : API.CString;
+  filename : API.PAnsiStringWrapper;
+  query : API.PAnsiStringWrapper;
+  str : API.PAnsiStringWrapper;
   
 begin
   { Create or open database file. }
-  if sqlite3_open_v2(API.CString.Create('database').ToPAnsiChar, @Handle,
+  filename := API.CString.Create('database').ToUniquePAnsiChar;
+  if sqlite3_open_v2(filename.Value, @Handle,
     SQLITE_OPEN_CREATE or SQLITE_OPEN_READWRITE, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
     
   { Prepare sql query. }
-  query := API.CString.Create('INSERT INTO table_name (value) VALUES (?);');
-  if sqlite3_prepare_v3(handle, query.ToPAnsiChar, query.Length,
+  query := API.CString.Create('INSERT INTO table_name (value) VALUES (?);').ToUniquePAnsiChar;
+  if sqlite3_prepare_v3(handle, query.Value, query.Length,
     SQLITE_PREPARE_NORMALIZE, @statementHandle, nil) <> SQLITE_OK then
     { Oops! Something wrong. } 
   
   { Bind text data. }
-  str := API.CString.Create('string');
-  if sqlite3_bind_text(statementHandle, 0, str.ToUniquePAnsiChar,
+  str := API.CString.Create('string').ToUniquePAnsiChar;
+  if sqlite3_bind_text(statementHandle, 0, str.Value,
     str.Length, nil) <> SQLITE_OK then
     { Oops! Something wrong. }
     
@@ -288,6 +313,10 @@ begin
   { Close database. }
   if sqlite3_close_v2(handle) <> SQLITE_OK then
     { Oops! Something wrong. }
+    
+  FreeAndNil(filename);
+  FreeAndNil(query);
+  FreeAndNil(str);
 end;
 ```
 
